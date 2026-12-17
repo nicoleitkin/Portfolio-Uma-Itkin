@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Wellness · Portfolio de Uma Itkin</title>
+<meta name="claude:search" content="Presentación del portfolio de diseño de indumentaria Wellness de Uma Itkin: moodboard, geometral, ficha técnica, detalles constructivos, trama, rapport, estampa, simulación textil, variantes de color, composiciones cromáticas, figurín y sketchbook">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Cal;src:url(f/Caladea-Italic.ttf);font-style:italic}
+@font-face{font-family:Cal;src:url(f/Caladea-Regular.ttf);font-style:normal}
+@font-face{font-family:In;src:url(f/Inter-ExtraLight.otf);font-weight:200}
+@font-face{font-family:In;src:url(f/Inter-Light.otf);font-weight:300}
+@font-face{font-family:In;src:url(f/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:In;src:url(f/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:Mo;src:url(f/JetBrainsMono-Regular.ttf)}
+:root{--cream:#faf8f1;--paper:#f3f0e4;--olive:#5e7a35;--deep:#2f4a3a;--matcha:#9dbe6c;--sage:#dfe9cc;--sage2:#c3d6a6;--ink:#263328}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1f2d24}
+body{font:300 16px/1.6 In,system-ui,sans-serif;color:var(--ink)}
+#vp{position:fixed;inset:0;overflow:hidden}
+#stage{width:1600px;height:900px;position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--cream);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:80;opacity:.05;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.slide{position:absolute;inset:0;background:var(--cream);opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .8s ease;z-index:2}
+.slide>*{position:absolute}
+img{display:block}
+.an{opacity:0}
+.slide.on .an{animation:up 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.15s)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.slide.on .grow{animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes grow{from{opacity:0;transform:scale(.85) rotate(var(--r,0deg))}to{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+.blob{transform:rotate(var(--r,0deg))}
+.org{transform-origin:50% 100%;transform:rotate(var(--r,0deg));pointer-events:none}
+.slide.on .org{animation:sway 7s ease-in-out infinite alternate,fade 1.6s ease both}
+@keyframes sway{from{transform:rotate(calc(var(--r,0deg) - 2deg))}to{transform:rotate(calc(var(--r,0deg) + 2.5deg))}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.serif{font-family:Cal,Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:Mo,monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive)}
+.ml{mix-blend-mode:multiply}
+.h2{font-family:Cal;font-style:italic;font-weight:400;font-size:120px;line-height:.9;color:var(--deep)}
+.kick{display:block;margin-bottom:16px}
+.txt{font-size:16px;color:#4a5a4c;max-width:380px;margin-top:22px}
+.big-n{font-family:In;font-weight:200;font-size:520px;line-height:.75;color:transparent;-webkit-text-stroke:1.4px var(--sage2);letter-spacing:-.04em;user-select:none;pointer-events:none}
+.cap{font-family:Mo;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#7b8a76;margin-top:10px}
+.zoomable{cursor:zoom-in}
+
+/* before/after */
+.ba{overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.ba .hdl{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--cream);transform:translateX(-1px)}
+.ba .hdl::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--cream);color:var(--deep);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 20px #0003}
+.ba .t{position:absolute;bottom:16px;font-family:Mo;font-size:10px;letter-spacing:.22em;background:var(--cream);padding:6px 10px;color:var(--deep);z-index:2}
+.ba .t.l{left:16px}.ba .t.r{right:16px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs button{font:400 14px In;border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:9px 20px;cursor:pointer;transition:.3s}
+.tabs button:hover{background:var(--sage)}
+.tabs button.on{background:var(--deep);color:var(--cream)}
+.pal{display:flex}.pal i{flex:1;height:60px;transition:background .6s}
+.pal-codes{display:flex}.pal-codes span{flex:1;font-family:Mo;font-size:10px;margin-top:8px;opacity:.75}
+table.med{width:100%;border-collapse:collapse}
+.med td{padding:11px 4px;border-bottom:1px solid #dcd8c6;font-size:15px}
+.med td:first-child{font-family:Cal;font-style:italic;font-size:22px;color:var(--olive);width:44px}
+.med td:last-child{text-align:right;font-family:Mo;font-size:13px;color:var(--deep)}
+.med tr{transition:background .25s}.med tr:hover{background:var(--sage)}
+.chips{display:flex;gap:10px 30px;flex-wrap:wrap}.chips div{font-size:15px}.chips small,.data small{display:block;font-family:Mo;font-size:10px;letter-spacing:.25em;color:#869381}
+.cv h4{font-family:Mo;font-weight:400;font-size:11px;letter-spacing:.26em;color:var(--olive);border-bottom:1.5px solid var(--deep);padding-bottom:7px;margin-bottom:10px}
+.cv p{font-size:13.5px;line-height:1.65;color:#3d4a3f;margin-bottom:20px}
+.idx a{display:flex;align-items:baseline;gap:26px;padding:17px 0;border-bottom:1px solid rgba(250,248,241,.18);color:var(--cream);text-decoration:none;transition:padding .35s,color .35s;cursor:pointer}
+.idx a span{font-family:In;font-weight:200;font-size:38px;color:var(--matcha);min-width:64px}
+.idx a b{font-family:Cal;font-style:italic;font-weight:400;font-size:34px}
+.idx a:hover{padding-left:18px;color:var(--matcha)}
+.steps li{display:flex;gap:22px;align-items:baseline;padding:18px 0;border-bottom:1px solid #dcd8c6;cursor:pointer;transition:.3s;opacity:.42;list-style:none}
+.steps li.on,.steps li:hover{opacity:1}
+.steps li span{font-family:In;font-weight:200;font-size:32px;color:var(--olive)}
+.steps li b{font-family:Cal;font-style:italic;font-weight:400;font-size:30px;color:var(--deep)}
+.steps li p{font-size:14px}
+.fade{transition:opacity .5s}
+
+/* controls */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px;z-index:90;pointer-events:none}
+#ui>*{pointer-events:auto}
+#ui button{width:44px;height:44px;border-radius:50%;border:none;background:rgba(250,248,241,.92);color:var(--deep);font-size:18px;cursor:pointer;box-shadow:0 4px 16px #0003}
+#ui button:hover{background:var(--sage)}
+#cnt{font-family:Mo;font-size:12px;letter-spacing:.2em;color:var(--cream);min-width:170px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--matcha);z-index:95;transition:width .6s}
+#zoom{position:fixed;inset:0;z-index:99;background:rgba(250,248,241,.97);display:none;overflow:auto;cursor:zoom-out}
+#zoom.on{display:block}#zoom img{width:170%;max-width:none;margin:auto}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="vp"><div id="stage">
+
+<!-- 1 PORTADA -->
+<section class="slide" data-t="Portada">
+ <img class="blob grow" src="o/b1.svg" style="left:760px;top:60px;width:760px;--r:-8deg">
+ <img class="blob grow" src="o/b3.svg" style="left:-160px;top:520px;width:620px;--d:.2s">
+ <img class="org" src="o/f3.svg" style="left:620px;top:90px;width:520px;--r:-16deg">
+ <img class="org" src="o/f4.svg" style="left:1260px;top:300px;width:380px;--r:20deg">
+ <div class="an" style="left:80px;top:80px;--d:.3s"><div style="font-weight:600;letter-spacing:.42em;font-size:15px;color:var(--deep)">UMA ITKIN</div><div class="mono" style="margin-top:10px">Herramientas digitales para el diseño</div><div class="mono" style="margin-top:4px">Tecnicatura en diseño de indumentaria</div></div>
+ <div class="serif an" style="left:60px;top:400px;font-size:300px;line-height:.85;color:var(--deep);letter-spacing:-.02em;z-index:2;--d:.1s">Wellness</div>
+ <img class="an" src="a/tp13_fig.png" style="left:1010px;top:70px;height:800px;z-index:3;--d:.45s">
+ <div class="an" style="left:84px;top:720px;--d:.6s"><div class="serif" style="font-size:30px;color:var(--olive);line-height:1.25">Healthy body · Healthy mind · Healthy soul</div><div class="mono" style="margin-top:14px">Portfolio · TP Integrador · 2026</div></div>
+</section>
+
+<!-- 2 SOBRE MI -->
+<section class="slide" data-t="Sobre mí">
+ <img class="blob grow" src="o/b2.svg" style="left:1010px;top:70px;width:600px;--r:12deg">
+ <div class="an" style="left:1080px;top:120px;width:430px;height:580px;overflow:hidden;border-radius:58% 42% 47% 53%/44% 52% 48% 56%;--d:.3s"><img src="a/foto.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+ <img class="org" src="o/f2.svg" style="left:1330px;top:420px;width:360px;--r:24deg">
+ <div class="an" style="left:90px;top:80px;width:880px">
+  <span class="mono kick">Sobre mí · 20 años</span>
+  <div class="h2" style="font-size:104px">Uma Itkin</div>
+  <p class="serif" style="font-size:30px;line-height:1.25;color:var(--deep);margin:24px 0 14px">Soy creativa, enérgica y busco posicionarme en el campo de las empresas y la economía.</p>
+  <p style="font-size:14.5px;color:#4a5a4c;max-width:820px">Quiero insertarme en el mercado laboral dentro del rubro de lo estudiado o similar, donde pueda poner en práctica y demostrar toda mi experiencia, mi manera de desenvolverme en el ámbito y el potencial a explotar.</p>
+ </div>
+ <div class="cv an" style="left:90px;top:470px;width:880px;display:grid;grid-template-columns:1fr 1.1fr 1.1fr;gap:34px;--d:.45s">
+  <div><h4>CONTACTO</h4><p>umaitkin2006@gmail.com<br>+54 911 2579-2549<br>Av Libertador 7050, CABA</p><h4>IDIOMAS</h4><p>Español (nativo)<br>Inglés (conversacional)</p></div>
+  <div><h4>FORMACIÓN Y CURSOS</h4><p>Nivel Secundario<br>2020 - 2024 ORT Argentina</p><p>Nivel Universitario<br>2025-2028 (estimado) Universidad de Belgrano · Administración de las Organizaciones</p><p>2026-2027 (estimado) Universidad de Belgrano · Tecnicatura en Diseño de Indumentaria</p></div>
+  <div><h4>EXTRAS</h4><p>Inglés avanzado, con el examen TOEFL aprobado<br>Curso de liderazgo en Macabi<br>Madrija<br>Atleta de alto rendimiento</p><h4>EXPERIENCIAS LABORALES</h4><p>Asistente Administrativa en Piensa en Mi (negocio familiar)<br>Organizadora de producción de fotos para Piensa En Mi</p></div>
+ </div>
+</section>
+
+<!-- 3 INDICE -->
+<section class="slide" data-t="Índice" style="background:var(--deep)">
+ <img class="blob grow" src="o/b4.svg" style="left:1100px;top:-140px;width:700px;filter:brightness(1.25);--r:30deg">
+ <img class="org" src="o/f5.svg" style="left:1180px;top:200px;width:560px;--r:-10deg;opacity:.9">
+ <div class="an" style="left:90px;top:70px"><span class="mono kick" style="color:var(--matcha)">Contenido</span><div class="h2" style="color:var(--cream)">Índice</div></div>
+ <div class="idx an" style="left:90px;top:300px;width:1060px;display:grid;grid-template-columns:1fr 1fr;column-gap:70px;--d:.35s">
+  <a data-go="3"><span>01</span><b>Moodboard</b></a><a data-go="10"><span>07</span><b>Estampa</b></a>
+  <a data-go="4"><span>02</span><b>Geometral</b></a><a data-go="11"><span>08</span><b>Simulación textil</b></a>
+  <a data-go="5"><span>03</span><b>Ficha técnica</b></a><a data-go="12"><span>09</span><b>Variantes de color</b></a>
+  <a data-go="6"><span>04</span><b>Detalles constructivos</b></a><a data-go="13"><span>10</span><b>Composiciones cromáticas</b></a>
+  <a data-go="7"><span>05</span><b>Motivo y trama</b></a><a data-go="14"><span>11</span><b>Figurín</b></a>
+  <a data-go="9"><span>06</span><b>Rapport</b></a><a data-go="15"><span>12</span><b>Sketchbook</b></a>
+ </div>
+</section>
+
+<!-- 4 MOODBOARD -->
+<section class="slide" data-t="01 · Moodboard" style="background:var(--sage)">
+ <div class="big-n" style="left:-30px;top:420px;-webkit-text-stroke-color:#c2d6a2">01</div>
+ <img class="blob grow" src="o/b5.svg" style="left:420px;top:40px;width:1180px;--r:-4deg;opacity:.55">
+ <div class="an" style="left:90px;top:90px;width:380px"><span class="mono kick">TP 1 · Wellness</span><div class="h2" style="font-size:96px">Mood<br>board</div><p class="txt">Healthy body, healthy mind, healthy soul. Verdes, texturas naturales y rituales de bienestar: el punto de partida de toda la colección.</p></div>
+ <img class="an zoomable" src="a/moodboard_nuevo.jpg" style="left:520px;top:150px;width:1000px;box-shadow:0 30px 70px rgba(47,74,58,.25);--d:.35s">
+ <img class="org" src="o/f1.svg" style="left:300px;top:520px;width:420px;--r:-24deg">
+</section>
+
+<!-- 5 GEOMETRAL -->
+<section class="slide" data-t="02 · Geometral">
+ <div class="big-n" style="right:-20px;top:-40px">02</div>
+ <img class="blob grow" src="o/b0.svg" style="left:120px;top:140px;width:1000px;--r:6deg">
+ <img class="an ml" src="a/tp2_del.png" style="left:90px;top:220px;height:560px;--d:.3s">
+ <img class="an ml" src="a/tp2_esp.png" style="left:700px;top:260px;height:520px;--d:.45s">
+ <div class="cap an" style="left:290px;top:820px">Delantero</div><div class="cap an" style="left:860px;top:820px">Espalda</div>
+ <div class="an" style="left:1170px;top:330px;width:360px"><span class="mono kick">TP 2 · Blusa</span><div class="h2" style="font-size:100px">Geo<br>metral</div><p class="txt">Blusa femenina de manga corta y cuello abierto. Delantero y espalda en dibujo vectorial.</p></div>
+ <img class="org" src="o/f4.svg" style="left:1020px;top:520px;width:320px;--r:28deg">
+</section>
+
+<!-- 6 FICHA -->
+<section class="slide" data-t="03 · Ficha técnica" style="background:var(--paper)">
+ <img class="blob grow" src="o/b3.svg" style="left:-80px;top:200px;width:880px;--r:-10deg">
+ <div class="an" style="left:90px;top:70px"><span class="mono kick">TP 3 · De prenda</span><div class="h2" style="font-size:100px">Ficha técnica</div></div>
+ <img class="an ml zoomable" src="a/tp3.png" style="left:80px;top:260px;width:760px;--d:.3s">
+ <div class="an" style="left:920px;top:110px;width:600px;--d:.45s">
+  <div class="chips"><div><small>MODELO</small>Blusa cuello abierto</div><div><small>TALLE</small>S</div><div><small>COLOR</small>Rojo</div><div><small>TEMPORADA</small>Primavera / Verano</div></div>
+  <p style="margin:24px 0;font-size:15px">Blusa femenina de silueta levemente entallada, manga corta amplia y cuello camisero abierto. Abertura central en delantero con tres botones y terminación recta en ruedo.</p>
+  <span class="mono">Referencias y medidas estimadas · S</span>
+  <table class="med" style="margin-top:8px">
+   <tr><td>A</td><td>Ancho de busto</td><td>46 cm</td></tr><tr><td>B</td><td>Ancho de cintura</td><td>42 cm</td></tr>
+   <tr><td>C</td><td>Ancho de ruedo</td><td>45 cm</td></tr><tr><td>D</td><td>Largo total</td><td>58 cm</td></tr>
+   <tr><td>E</td><td>Ancho de hombros</td><td>36 cm</td></tr><tr><td>F</td><td>Largo de manga</td><td>22 cm</td></tr>
+   <tr><td>G</td><td>Profundidad de sisa</td><td>20 cm</td></tr>
+  </table>
+ </div>
+ <img class="org" src="o/f2.svg" style="left:1420px;top:560px;width:300px;--r:-18deg">
+</section>
+
+<!-- 7 DETALLES -->
+<section class="slide" data-t="04 · Detalles constructivos" style="background:var(--paper)">
+ <div class="big-n" style="left:-30px;top:440px;-webkit-text-stroke-color:#ddd8c2">04</div>
+ <img class="blob grow" src="o/b0.svg" style="left:420px;top:60px;width:1150px;--r:4deg;opacity:.8">
+ <div class="an" style="left:90px;top:90px;width:340px"><span class="mono kick">TP 4 · Constructivos</span><div class="h2" style="font-size:100px">Detalles</div><p class="txt">Operaciones de costura y máquinas por zona: pespunte, overlock, ojal y botón, ruedo.</p></div>
+ <img class="an ml zoomable" src="a/tp4.png" style="left:450px;top:110px;width:1090px;--d:.3s">
+ <div class="an" style="left:470px;top:770px;display:flex;gap:12px;flex-wrap:wrap;width:1060px;--d:.5s">
+  <div style="border:1px solid var(--deep);border-radius:999px;padding:8px 18px;font-size:13px"><b style="font-family:Mo;font-weight:400;color:var(--olive);margin-right:8px">CLL1A</b>Terminación / borde</div>
+  <div style="border:1px solid var(--deep);border-radius:999px;padding:8px 18px;font-size:13px"><b style="font-family:Mo;font-weight:400;color:var(--olive);margin-right:8px">MAN1H</b>Ojal y botón</div>
+  <div style="border:1px solid var(--deep);border-radius:999px;padding:8px 18px;font-size:13px"><b style="font-family:Mo;font-weight:400;color:var(--olive);margin-right:8px">R1A</b>Pespunte recto</div>
+  <div style="border:1px solid var(--deep);border-radius:999px;padding:8px 18px;font-size:13px"><b style="font-family:Mo;font-weight:400;color:var(--olive);margin-right:8px">OV3H</b>Overlock</div>
+  <div style="border:1px solid var(--deep);border-radius:999px;padding:8px 18px;font-size:13px"><b style="font-family:Mo;font-weight:400;color:var(--olive);margin-right:8px">TC2A</b>Ruedo</div>
+ </div>
+ <img class="org" src="o/f1.svg" style="left:120px;top:520px;width:380px;--r:-8deg;opacity:.8">
+</section>
+
+<!-- 8 MOTIVO -->
+<section class="slide" data-t="05 · Elemento y motivo">
+ <div class="big-n" style="right:-20px;top:-40px">05</div>
+ <img class="blob grow" src="o/b0.svg" style="left:560px;top:150px;width:520px;--r:-8deg">
+ <img class="blob grow" src="o/b2.svg" style="left:1050px;top:130px;width:560px;--r:10deg;--d:.15s">
+ <div class="an" style="left:90px;top:110px;width:440px"><span class="mono kick">TP 5 · Generación de trama</span><div class="h2" style="font-size:100px">Motivo<br>y trama</div><p class="txt">Una hoja de espinaca, tomada del moodboard, se vuelve elemento. Repetida en abanico bajo un arco, forma el motivo que después genera las tres tramas.</p></div>
+ <figure class="an" style="left:650px;top:220px;width:340px;text-align:center;--d:.3s"><img src="a/tp5_el.png" style="height:380px;margin:auto"><figcaption style="margin-top:26px"><span class="mono">01</span><div class="serif" style="font-size:34px;color:var(--deep)">Elemento</div><p style="font-size:14px">Hoja de espinaca</p></figcaption></figure>
+ <div class="an serif" style="left:1010px;top:360px;font-size:70px;color:var(--olive);--d:.4s">→</div>
+ <figure class="an" style="left:1110px;top:220px;width:440px;text-align:center;--d:.5s"><img src="a/tp5_mo.png" style="width:420px;margin:60px auto 0"><figcaption style="margin-top:96px"><span class="mono">02</span><div class="serif" style="font-size:34px;color:var(--deep)">Motivo</div><p style="font-size:14px">Abanico de 7 hojas bajo un arco</p></figcaption></figure>
+ <img class="org" src="o/f2.svg" style="left:300px;top:560px;width:320px;--r:-14deg">
+</section>
+
+<!-- 8b TRAMAS -->
+<section class="slide" data-t="05 · Tres tramas">
+ <img class="blob grow" src="o/b3.svg" style="left:-140px;top:-120px;width:760px;--r:12deg">
+ <div class="an" style="left:90px;top:60px"><span class="mono kick">TP 5 · El mismo símbolo, tres repeticiones</span><div class="h2" style="font-size:80px">Tres tramas</div></div>
+ <figure class="an" style="left:90px;top:230px;width:450px;--d:.25s"><img class="zoomable" src="a/tp5_t1.png" style="width:450px;height:540px;object-fit:cover;object-position:top;background:#fff;box-shadow:0 20px 50px rgba(47,74,58,.15)"><figcaption style="margin-top:16px;display:flex;gap:14px;align-items:baseline"><span class="mono">Trama 1</span><span class="serif" style="font-size:28px;color:var(--deep)">Traslación</span></figcaption><p style="font-size:13px">Retícula ortogonal: el motivo se desplaza sin girar.</p></figure>
+ <figure class="an" style="left:575px;top:230px;width:450px;--d:.4s"><img class="zoomable" src="a/tp5_t2.png" style="width:450px;height:540px;object-fit:cover;object-position:top;background:#fff;box-shadow:0 20px 50px rgba(47,74,58,.15)"><figcaption style="margin-top:16px;display:flex;gap:14px;align-items:baseline"><span class="mono">Trama 2</span><span class="serif" style="font-size:28px;color:var(--deep)">Rotación</span></figcaption><p style="font-size:13px">Retícula hexagonal: el motivo gira 120° alrededor de un centro.</p></figure>
+ <figure class="an" style="left:1060px;top:230px;width:450px;--d:.55s"><img class="zoomable" src="a/tp5_t3.png" style="width:450px;height:540px;object-fit:cover;object-position:top;background:#fff;box-shadow:0 20px 50px rgba(47,74,58,.15)"><figcaption style="margin-top:16px;display:flex;gap:14px;align-items:baseline"><span class="mono">Trama 3</span><span class="serif" style="font-size:28px;color:var(--deep)">Reflexión</span></figcaption><p style="font-size:13px">El motivo se espeja sobre el eje horizontal.</p></figure>
+ <img class="org" src="o/f4.svg" style="left:1380px;top:20px;width:260px;--r:20deg">
+</section>
+
+<!-- 9 RAPPORT -->
+<section class="slide" data-t="06 · Rapport">
+ <div class="big-n" style="left:-30px;top:440px">06</div>
+ <img class="blob grow" src="o/b1.svg" style="left:380px;top:20px;width:1200px;--r:-4deg;opacity:.7">
+ <div class="an" style="left:90px;top:90px;width:340px"><span class="mono kick">TP 6 · Ficha de estampado</span><div class="h2" style="font-size:100px">Rapport</div><p class="txt">Flores rojas y violetas con línea negra. Motivo original, unidad de repetición de 10 × 10 cm y repetición continua.</p></div>
+ <img class="an zoomable" src="a/tp6_ficha.jpg" style="left:470px;top:95px;width:1050px;box-shadow:0 30px 70px rgba(47,74,58,.22);--d:.3s" alt="Ficha de estampado del rapport">
+ <img class="org" src="o/f2.svg" style="left:250px;top:560px;width:300px;--r:-16deg">
+</section>
+
+<!-- 10 ESTAMPA -->
+<section class="slide" data-t="07 · Estampa" style="background:var(--sage)">
+ <div class="big-n" style="left:-30px;top:440px;-webkit-text-stroke-color:#c2d6a2">07</div>
+ <img class="blob grow" src="o/b5.svg" style="left:480px;top:100px;width:1100px;--r:3deg;opacity:.6">
+ <div class="an" style="left:90px;top:90px;width:400px"><span class="mono kick">TP 7 · Localizada y continua</span><div class="h2" style="font-size:100px">Estampa</div><p class="txt">El rapport en el pecho de una remera y la repetición all-over en un pantalón, siguiendo pliegues y sombras.</p><p class="serif" style="margin-top:22px;font-size:22px;color:var(--olive)">Deslizá sobre cada foto para ver el antes y el después.</p></div>
+ <div class="an ba" style="left:560px;top:60px;width:450px;height:700px;border-radius:225px 225px 0 0;--d:.3s"><img src="a/tp7_ro.jpg"><div class="top"><img src="a/tp7_rt.jpg"></div><div class="hdl"></div><span class="t l">Estampada</span><span class="t r">Original</span></div>
+ <div class="an" style="left:560px;top:778px;--d:.4s"><div class="serif" style="font-size:30px;color:var(--deep);line-height:1">Remera</div><span class="mono">Localizada · rapport 10 × 10</span></div>
+ <div class="an ba" style="left:1070px;top:60px;width:450px;height:700px;border-radius:225px 225px 0 0;--d:.45s"><img src="a/tp7_po.jpg"><div class="top"><img src="a/tp7_pt.jpg"></div><div class="hdl"></div><span class="t l">Estampado</span><span class="t r">Original</span></div>
+ <div class="an" style="left:1070px;top:778px;--d:.55s"><div class="serif" style="font-size:30px;color:var(--deep);line-height:1">Pantalón</div><span class="mono">Continua · medio salto</span></div>
+ <img class="org" src="o/f3.svg" style="left:250px;top:470px;width:400px;--r:-12deg">
+</section>
+
+<!-- 11 SIMULACION -->
+<section class="slide" data-t="08 · Simulación textil" style="background:var(--deep)">
+ <img class="blob grow" src="o/b4.svg" style="left:820px;top:380px;width:760px;filter:brightness(1.3);--r:-20deg">
+ <div class="an ba" style="left:90px;top:50px;width:500px;height:800px;--d:.25s"><img src="a/tp8_o.jpg"><div class="top"><img src="a/tp8_t.jpg"></div><div class="hdl"></div><span class="t l">Simulación</span><span class="t r">Original</span></div>
+ <div class="an" style="left:700px;top:110px;width:520px"><span class="mono kick" style="color:var(--matcha)">TP 8 · Textil</span><div class="h2" style="font-size:100px;color:var(--cream)">Simulación</div><p class="txt" style="color:#cfdcc4">Lunares sobre un vestido de volados: cada volado corta el dibujo y la tela conserva sus arrugas y su movimiento. Deslizá sobre la foto.</p></div>
+ <div class="an" style="left:1040px;top:470px;width:300px;height:300px;border-radius:50%;overflow:hidden;border:8px solid var(--cream);--d:.45s"><img src="a/tp8_dots.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+ <div class="cap an" style="left:1110px;top:790px;color:#b8c9ad;--d:.5s">Rapport aplicado</div>
+ <img class="org" src="o/f5.svg" style="left:1300px;top:120px;width:380px;--r:14deg;opacity:.85">
+</section>
+
+<!-- 12 VARIANTES -->
+<section class="slide" data-t="09 · Variantes de color" id="s9" style="transition:opacity .8s,background 1s">
+ <img class="blob grow" src="o/b1.svg" style="left:740px;top:20px;width:860px;--r:-10deg;opacity:.7">
+ <div class="an" style="left:90px;top:80px;width:560px"><span class="mono kick">TP 9 · De color</span><div class="h2" style="font-size:100px">Variantes</div><p class="txt">El mismo rapport en tres paletas. Tocá cada una para verla.</p>
+  <div class="tabs" id="t9" style="margin-top:26px"><button class="on" data-v="comercial">Comercial</button><button data-v="clasica">Clásica</button><button data-v="impacto">Impacto</button></div></div>
+ <div class="an" style="left:90px;top:520px;display:flex;gap:30px;align-items:flex-end;--d:.35s">
+  <img id="v9sm" class="fade" src="a/tp9_rap_comercial.jpg" style="width:230px;height:230px;object-fit:cover">
+  <div style="width:340px"><div class="serif" id="v9t" style="font-size:40px;color:var(--deep);line-height:1"></div><p id="v9d" style="font-size:14px;margin:10px 0 16px"></p><div class="pal" id="v9p"></div></div>
+ </div>
+ <div class="an" style="left:800px;top:70px;width:690px;height:760px;overflow:hidden;--d:.25s"><img id="v9big" class="fade zoomable" src="a/tp9_rep_comercial.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+ <img class="org" src="o/f4.svg" style="left:660px;top:560px;width:300px;--r:-20deg">
+</section>
+
+<!-- 13 COLOR -->
+<section class="slide" data-t="10 · Composiciones cromáticas" id="s10" style="transition:opacity .8s,background 1s">
+ <img class="blob grow" src="o/b3.svg" style="left:-140px;top:-60px;width:860px;--r:8deg">
+ <div class="an" style="left:110px;top:60px;width:585px;height:780px;overflow:hidden;border-radius:0 0 300px 300px/0 0 220px 220px;--d:.25s"><img id="c10" class="fade zoomable" src="a/tp10_1a.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+ <div class="an" style="left:790px;top:70px;width:720px"><span class="mono kick">TP 10 · Composiciones cromáticas</span><div class="h2" style="font-size:100px">Color</div><p class="txt" style="max-width:520px">La trama del TP 5 en cinco composiciones: mismo tinte, temperatura y complementarios.</p>
+  <div class="tabs" id="t10" style="margin:28px 0 36px"></div>
+  <div class="serif" id="c10t" style="font-size:46px;color:var(--deep);line-height:1"></div><p id="c10d" style="font-size:15px;margin:12px 0 22px;max-width:520px"></p>
+  <div class="pal" id="c10p"></div><div class="pal-codes" id="c10c"></div></div>
+ <img class="org" src="o/f1.svg" style="left:600px;top:540px;width:340px;--r:22deg;opacity:.85">
+</section>
+
+<!-- 14 FIGURIN -->
+<section class="slide" data-t="11 · Figurín">
+  <img class="blob grow" src="o/b2.svg" style="left:820px;top:120px;width:760px;--r:-6deg">
+ <div class="an" style="left:90px;top:70px;width:620px"><span class="mono kick">TP 12 · Figura humana</span><div class="h2" style="font-size:100px">Figurín</div><p class="txt" style="max-width:520px">Figurín digital de frente sobre 10 cabezas, sectorizado por articulaciones para poder moverlo en futuras colecciones.</p>
+  <ul class="steps" id="st" style="margin-top:30px">
+   <li class="on" data-i="0"><span>a</span><div><b>Proporciones</b><p>Grilla de 10 cabezas</p></div></li>
+   <li data-i="1"><span>b</span><div><b>Articulado</b><p>Cada articulación separada</p></div></li>
+   <li data-i="2"><span>c</span><div><b>Contorno</b><p>Silueta limpia y estilizada</p></div></li>
+   <li data-i="3"><span>d</span><div><b>Relleno</b><p>Color de piel plano</p></div></li>
+  </ul></div>
+ <div class="an" id="stage11" style="left:870px;top:30px;width:640px;height:840px;--d:.3s">
+  <img class="fade" src="a/tp12_1.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
+  <img class="fade" src="a/tp12_2.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0">
+  <img class="fade" src="a/tp12_3.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0">
+  <img class="fade" src="a/tp12_4.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0">
+ </div>
+ <img class="org" src="o/f3.svg" style="left:1330px;top:480px;width:360px;--r:18deg;opacity:.85">
+</section>
+
+<!-- 15 SKETCHBOOK -->
+<section class="slide" data-t="12 · Sketchbook" style="background:linear-gradient(180deg,var(--cream),#eaf0dc)">
+ <div style="right:60px;top:60px;font-family:In;font-weight:200;font-size:200px;line-height:.8;color:var(--deep);opacity:.1">LOOK 01</div>
+ <img class="blob grow" src="o/b5.svg" style="left:450px;top:180px;width:700px;--r:12deg;opacity:.65">
+ <img class="org" src="o/f3.svg" style="left:900px;top:60px;width:380px;--r:14deg">
+ <img class="org" src="o/f2.svg" style="left:430px;top:560px;width:300px;--r:-22deg">
+ <div class="an" style="left:90px;top:80px;width:420px"><span class="mono kick">TP 13 · Look 01</span><div class="h2" style="font-size:96px">Sketch<br>book</div>
+  <p class="serif" style="font-size:25px;line-height:1.3;color:var(--deep);margin-top:26px">Blusa corset de mangas globo y pantalón sastrero de tiro alto, en los verdes de Wellness.</p>
+  <div style="display:flex;margin:26px 0 10px"><i style="width:58px;height:58px;border-radius:50%;margin-right:-12px;border:3px solid var(--cream);background:#f1ecdc"></i><i style="width:58px;height:58px;border-radius:50%;margin-right:-12px;border:3px solid var(--cream);background:#2f4a3a"></i><i style="width:58px;height:58px;border-radius:50%;margin-right:-12px;border:3px solid var(--cream);background:#8fae8a"></i><i style="width:58px;height:58px;border-radius:50%;margin-right:-12px;border:3px solid var(--cream);background:#b3c7a5"></i><i style="width:58px;height:58px;border-radius:50%;border:3px solid var(--cream);background:#d8c3a5"></i></div>
+  <span class="mono">Paleta del look</span></div>
+ <img class="an" src="a/tp13_fig.png" style="left:600px;top:60px;height:800px;--d:.3s">
+ <img class="an ml zoomable" src="a/tp13_flats.png" style="left:1080px;top:300px;width:440px;--d:.45s">
+ <div class="cap an" style="left:1080px;top:850px;--d:.5s">Geometral · blusa y pantalón</div>
+</section>
+
+<!-- 16 GRACIAS -->
+<section class="slide" data-t="Gracias" style="background:var(--deep)">
+ <img class="blob grow" src="o/b4.svg" style="left:300px;top:120px;width:1000px;filter:brightness(1.22);--r:-8deg">
+ <img class="org" src="o/f5.svg" style="left:120px;top:250px;width:520px;--r:-18deg;opacity:.9">
+ <img class="org" src="o/f4.svg" style="left:1100px;top:300px;width:420px;--r:20deg">
+ <div class="an" style="left:0;right:0;top:270px;text-align:center;color:var(--cream)"><span class="mono" style="color:var(--matcha)">Healthy body · Healthy mind · Healthy soul</span>
+  <div class="serif" style="font-size:250px;line-height:1">Gracias</div><p style="color:#d8e3cd">Uma Itkin · umaitkin2006@gmail.com</p></div>
+</section>
+
+</div></div>
+
+<div id="ui"><button id="prev" aria-label="Anterior">←</button><span id="cnt"></span><button id="next" aria-label="Siguiente">→</button></div>
+<div id="zoom"><img alt=""></div>
+
+<script>
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];
+function fit(){const W=document.documentElement.clientWidth,H=document.documentElement.clientHeight,UI=72,M=Math.max(16,Math.min(W,H)*.03);
+ const s=Math.min((W-2*M)/1600,(H-UI-2*M)/900),w=1600*s,h=900*s;
+ stage.style.left=((W-w)/2)+'px';stage.style.top=((H-UI-h)/2)+'px';stage.style.transform=`scale(${s})`;
+ const ui=document.getElementById('ui');ui.style.top=((H-UI-h)/2+h+8)+'px';ui.style.bottom='auto'}
+addEventListener('resize',fit);fit();
+let cur=-1;
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+ slides.forEach((s,k)=>s.classList.toggle('on',k===i));cur=i;
+ document.getElementById('cnt').textContent=String(i+1).padStart(2,'0')+' / '+slides.length+'  ·  '+slides[i].dataset.t;
+ document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+ history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+const zoom=document.getElementById('zoom');
+addEventListener('keydown',e=>{if(e.key==='Escape'){zoom.classList.remove('on');return}if(zoom.classList.contains('on'))return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+let tx=null;addEventListener('touchstart',e=>{if(!e.target.closest('.ba'))tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>go(+a.dataset.go));
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n)go(n-1)});
+go((parseInt(location.hash.slice(1))||1)-1);
+// before/after
+document.querySelectorAll('.ba').forEach(b=>{const top=b.querySelector('.top'),h=b.querySelector('.hdl');
+ const set=x=>{const r=b.getBoundingClientRect();const p=Math.max(0,Math.min(1,(x-r.left)/r.width));top.style.clipPath=`inset(0 ${100-p*100}% 0 0)`;h.style.left=p*100+'%'};
+ let drag=false;b.addEventListener('pointerdown',e=>{drag=true;set(e.clientX)});addEventListener('pointerup',()=>drag=false);
+ b.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')set(e.clientX)});});
+function swap(el,src){el.style.opacity=0;setTimeout(()=>{el.src=src;el.onload=()=>el.style.opacity=1;if(el.complete)el.style.opacity=1},280)}
+// TP9
+const V9={comercial:{t:'Comercial',d:'Tendencia A/W 27/28 (WGSN · Coloro): Luminous Blue, Rosewood y Deep Green sobre crudo.',p:['#f3eee4','#2b4ba8','#7a2e35','#1e4d3b'],bg:'#eef0e6'},
+ clasica:{t:'Clásica',d:'Neutra, tonos tierra Warm Luxe: atemporal y de alta rotación.',p:['#f2e8d8','#a98d72','#69584b','#302a26'],bg:'#f3ece0'},
+ impacto:{t:'Impacto',d:'Editorial, alto contraste: naranja y magenta neón con líneas amarillas sobre azul noche.',p:['#16123f','#ff5a1f','#e0007a','#f5e600'],bg:'#f4e8ee'}};
+function s9(k,first){const v=V9[k];if(!first){swap(document.getElementById('v9big'),`a/tp9_rep_${k}.jpg`);swap(document.getElementById('v9sm'),`a/tp9_rap_${k}.jpg`)}
+ document.getElementById('v9t').textContent=v.t;document.getElementById('v9d').textContent=v.d;
+ document.getElementById('v9p').innerHTML=v.p.map(c=>`<i style="background:${c}"></i>`).join('');
+ document.getElementById('s9').style.background=v.bg;
+ document.querySelectorAll('#t9 button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));}
+document.querySelectorAll('#t9 button').forEach(b=>b.onclick=()=>s9(b.dataset.v));s9('comercial',1);
+// TP10
+const C10=[['1a','Luminosidad','Mismo tinte: un solo matiz verde, del más oscuro al más claro.',['#0E2512','#2A6F36','#3FA650','#72CA81','#AEE0B6','#DAF1DE'],'#eef4e8'],
+ ['1b','Saturación','Mismo tinte: la misma luminosidad, del gris al color puro.',['#737373','#5E8765','#4B9B58','#34B249','#1DC939','#06E02A'],'#efefec'],
+ ['2a','Cálidos','Temperatura: amarillos, naranjas, rojos y magentas.',['#FFD23F','#FF7A1A','#E63A1E','#B5121B','#D9265E','#8E1F5E'],'#fbf0e6'],
+ ['2b','Fríos','Temperatura: azules, cianes, turquesas y verdes.',['#0B2E5C','#2E7DD1','#00B3B3','#4BB46A','#7FD8B0','#A6E3E8'],'#e8f0f4'],
+ ['3','Complementarios','Contraste: pares opuestos del círculo cromático, violeta y amarillo, azul y naranja, rojo y verde.',['#3B1E7A','#FFD400','#1E5BD8','#FF7A00','#E3262B','#1FA34A'],'#f2eff6']];
+const t10=document.getElementById('t10');C10.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[1];b.onclick=()=>s10(i);t10.appendChild(b)});
+function s10(i,first){const c=C10[i];if(!first)swap(document.getElementById('c10'),`a/tp10_${c[0]}.jpg`);
+ document.getElementById('c10t').textContent=c[1];document.getElementById('c10d').textContent=c[2];
+ document.getElementById('c10p').innerHTML=c[3].map(x=>`<i style="background:${x}"></i>`).join('');
+ document.getElementById('c10c').innerHTML=c[3].map(x=>`<span>${x}</span>`).join('');
+ document.getElementById('s10').style.background=c[4];[...t10.children].forEach((b,k)=>b.classList.toggle('on',k===i));}
+s10(0,1);
+// TP11
+const st=[...document.querySelectorAll('#st li')],fi=[...document.querySelectorAll('#stage11 img')];
+st.forEach(l=>l.onclick=()=>{const i=+l.dataset.i;st.forEach((x,k)=>x.classList.toggle('on',k===i));fi.forEach((m,k)=>m.style.opacity=k===i?1:0)});
+// zoom
+document.querySelectorAll('.zoomable').forEach(im=>im.onclick=()=>{zoom.querySelector('img').src=im.src;zoom.classList.add('on');requestAnimationFrame(()=>zoom.scrollTo((zoom.scrollWidth-zoom.clientWidth)/2,(zoom.scrollHeight-zoom.clientHeight)/2))});
+zoom.onclick=()=>zoom.classList.remove('on');
+</script>
+</body>
+</html>
